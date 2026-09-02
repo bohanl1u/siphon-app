@@ -33,9 +33,9 @@ const bar = {
 
 buildChips();
 
-el('snatch-form').addEventListener('submit', (e) => {
+el('siphon-form').addEventListener('submit', (e) => {
   e.preventDefault();
-  startSnatch();
+  startSiphon();
 });
 
 el('another').addEventListener('click', reset);
@@ -44,7 +44,7 @@ el('download').addEventListener('click', download);
 
 // ------------------------------------------------------------------ flow
 
-async function startSnatch() {
+async function startSiphon() {
   const url = el('url').value.trim();
   state.wantAnalysis = el('analyze').checked;
   hideIdleError();
@@ -59,14 +59,14 @@ async function startSnatch() {
 
   let res;
   try {
-    res = await fetch('/api/snatch', {
+    res = await fetch('/api/siphon', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ url, analyze: state.wantAnalysis }),
     });
   } catch {
     stopBar();
-    showError('Could not reach the SoundSnatcher server. Is it still running?');
+    showError('Could not reach the Siphon server. Is it still running?');
     return;
   }
 
@@ -110,7 +110,7 @@ async function check() {
   bar.phase = job.stage;
 
   if (job.stage === 'downloading') {
-    setStageText('Snatching', job.progress < 1 ? 'Finding the audio stream' : 'Pulling the audio stream');
+    setStageText('Siphoning', job.progress < 1 ? 'Finding the audio stream' : 'Pulling the audio stream');
   } else if (job.stage === 'analyzing') {
     setStageText('Analyzing', 'Measuring tempo and key');
   } else if (job.stage === 'error') {
@@ -162,7 +162,7 @@ function startBar() {
   bar.serverPct = 0;
   bar.phase = 'downloading';
   bar.last = performance.now();
-  setStageText('Snatching', 'Finding the audio stream');
+  setStageText('Siphoning', 'Finding the audio stream');
   paintBar();
   if (!bar.raf) bar.raf = requestAnimationFrame(tickBar);
 }

@@ -1,4 +1,4 @@
-// Checks that the external binaries SoundSnatcher shells out to are present.
+// Checks that the external binaries Siphon shells out to are present.
 //   npm run doctor
 
 import { spawn } from 'node:child_process';

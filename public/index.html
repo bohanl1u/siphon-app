@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SoundSnatcher</title>
+  <title>Siphon</title>
   <link rel="stylesheet" href="/style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>" />
 </head>
@@ -17,7 +17,7 @@
         <span class="mark" aria-hidden="true">
           <i></i><i></i><i></i><i></i>
         </span>
-        <h1>Sound<span>Snatcher</span></h1>
+        <h1>Si<span>phon</span></h1>
       </div>
       <p class="tagline">Paste a link. Download the audio.</p>
     </header>
@@ -25,7 +25,7 @@
     <div class="stage-wrap">
       <!-- Idle -->
       <section id="panel-idle" class="panel">
-        <form id="snatch-form" autocomplete="off">
+        <form id="siphon-form" autocomplete="off">
           <div class="url-row">
             <input
               id="url"
@@ -35,7 +35,7 @@
               spellcheck="false"
               required
             />
-            <button type="submit" class="btn btn-primary">Snatch</button>
+            <button type="submit" class="btn btn-primary">Siphon</button>
           </div>
 
           <label class="checkbox" for="analyze">
@@ -58,7 +58,7 @@
             <i></i><i></i><i></i><i></i><i></i>
           </span>
           <div class="working-copy">
-            <p class="stage" id="stage-text">Snatching</p>
+            <p class="stage" id="stage-text">Siphoning</p>
             <p class="stage-hint" id="stage-hint">Finding the audio stream</p>
           </div>
           <span class="percent" id="percent">0%</span>
@@ -95,7 +95,7 @@
 
       <!-- Error -->
       <section id="panel-error" class="panel" hidden>
-        <p class="error-title">Couldn't snatch that one</p>
+        <p class="error-title">Couldn't siphon that one</p>
         <p id="error-detail" class="error-detail"></p>
         <div class="actions">
           <button id="another-error" class="btn btn-ghost btn-lg">Another One</button>
@@ -103,7 +103,7 @@
       </section>
     </div>
 
-    <footer class="foot">SoundSnatcher will always be free</footer>
+    <footer class="foot">Siphon will always be free</footer>
   </main>
 
   <script src="/app.js" type="module"></script>

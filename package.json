@@ -1,7 +1,7 @@
 {
-  "name": "soundsnatcher",
+  "name": "siphon",
   "version": "1.0.0",
-  "description": "Paste a YouTube link, snatch the audio as MP3 or WAV — with optional BPM + key detection baked into the filename.",
+  "description": "Paste a YouTube link, siphon the audio as MP3 or WAV — with optional BPM + key detection baked into the filename.",
   "type": "module",
   "main": "server.js",
   "scripts": {

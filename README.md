@@ -1,10 +1,10 @@
-# SoundSnatcher
+# Siphon
 
 > This is the tool itself — the thing you clone and run.
-> The website lives at [bohanl1u.github.io/SoundSnatcher](https://bohanl1u.github.io/SoundSnatcher/)
-> ([source](https://github.com/bohanl1u/SoundSnatcher)).
+> The website lives at [bohanl1u.github.io/siphon](https://bohanl1u.github.io/siphon/)
+> ([source](https://github.com/bohanl1u/siphon)).
 
-Paste a YouTube link, get the audio as MP3 or WAV. One input, one **Snatch** button,
+Paste a YouTube link, get the audio as MP3 or WAV. One input, one **Siphon** button,
 one **Another One** button to reset. Optionally tag the download filename with the
 track's BPM and musical key.
 
@@ -28,7 +28,7 @@ found; `PORT=8080 npm start` changes the port.
 
 ## How it works
 
-Snatching downloads the best audio-only stream **once** into a per-job working directory.
+Siphoning downloads the best audio-only stream **once** into a per-job working directory.
 Format conversion happens on download, so switching between 320 kbps and WAV doesn't
 re-fetch anything. **Another One** deletes the job's files immediately; anything left
 behind by a closed tab is swept after two hours.
@@ -100,7 +100,7 @@ npm start
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `PUBLIC_MODE` | `false` | Master switch. Everything below is inert without it |
-| `RATE_LIMIT_SNATCH_PER_MIN` | `3` | Downloads per IP per minute |
+| `RATE_LIMIT_SIPHON_PER_MIN` | `3` | Downloads per IP per minute |
 | `RATE_LIMIT_POLL_PER_MIN` | `120` | Job status polls per IP per minute |
 | `RATE_LIMIT_DOWNLOAD_PER_MIN` | `10` | File downloads per IP per minute |
 | `MAX_CONCURRENT_JOBS` | `2` | Jobs running at once, across everyone |

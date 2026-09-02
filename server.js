@@ -44,9 +44,9 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-app.post('/api/snatch', rateLimit({
-  max: config.snatchPerMin,
-  message: 'That is a lot of snatching. Give it a minute, or run it locally with no limits.',
+app.post('/api/siphon', rateLimit({
+  max: config.siphonPerMin,
+  message: 'That is a lot of siphoning. Give it a minute, or run it locally with no limits.',
 }), async (req, res) => {
   const { url, analyze: wantAnalysis } = req.body ?? {};
 
@@ -79,7 +79,7 @@ app.post('/api/snatch', rateLimit({
 app.get('/api/job/:id', rateLimit({ max: config.pollPerMin }), (req, res) => {
   const job = getJob(req.params.id);
   if (!job) {
-    res.status(404).json({ error: 'That snatch has expired. Paste the link again.' });
+    res.status(404).json({ error: 'That siphon has expired. Paste the link again.' });
     return;
   }
   res.json(publicView(job));
@@ -88,11 +88,11 @@ app.get('/api/job/:id', rateLimit({ max: config.pollPerMin }), (req, res) => {
 app.get('/api/job/:id/download', rateLimit({ max: config.downloadPerMin }), async (req, res) => {
   const job = getJob(req.params.id);
   if (!job) {
-    res.status(404).json({ error: 'That snatch has expired. Paste the link again.' });
+    res.status(404).json({ error: 'That siphon has expired. Paste the link again.' });
     return;
   }
   if (job.stage !== 'ready' || !job.sourceFile) {
-    res.status(409).json({ error: 'This one is still being snatched.' });
+    res.status(409).json({ error: 'This one is still being siphoned.' });
     return;
   }
 
@@ -226,10 +226,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (config.trustProxy) app.set('trust proxy', true);
 
   app.listen(PORT, HOST, () => {
-    console.log(`\n  SoundSnatcher listening on http://localhost:${PORT}`);
+    console.log(`\n  Siphon listening on http://localhost:${PORT}`);
     if (PUBLIC_MODE) {
       console.log('  public mode: ' +
-        `${config.snatchPerMin} snatches/min per IP, ` +
+        `${config.siphonPerMin} siphons/min per IP, ` +
         `${config.maxConcurrentJobs} concurrent, ` +
         `max ${Math.floor(config.maxDurationSeconds / 60)}min per video`);
       if (config.allowedOrigins.length) {
